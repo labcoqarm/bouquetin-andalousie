@@ -89,7 +89,7 @@ Le DHI moyen de la région vaut 0,455 en 2017 et 0,489 en 2024, sans tendance su
 
 ![Variation 2017-2024](figures/fig03b_dhi_variation.png)
 
-### Les trois hypothèses de Radeloff et al.
+### Les trois hypothèses de Radeloff et al. (2019)
 
 L'AUC compare les valeurs aux présences et sur le territoire : 0,5 veut dire aucune différence, au-dessus de 0,5 les présences ont des valeurs plus fortes, en dessous des valeurs plus faibles.
 

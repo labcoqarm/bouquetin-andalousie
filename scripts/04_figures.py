@@ -414,7 +414,7 @@ ax.axvline(0, color="#555555", linewidth=0.8)
 ax.set_xlabel("perte d'AUC quand la variable est mélangée (moyenne des 5 plis)")
 ax.grid(axis="x", color="#eeeeee", linewidth=0.6)
 auc_s, auc_a = synthese["rf_auc_spatial_moyenne"], synthese["rf_auc_aleatoire_moyenne"]
-ax.set_title(f"Forêt aléatoire : le relief explique la présence, pas la végétation\nAUC = {auc_s:.2f} en validation par blocs spatiaux, {auc_a:.2f} en découpage aléatoire".replace(".", ","), loc="left", fontsize=10)
+ax.set_title(f"Forêt aléatoire : le relief explique la présence, pas la végétation\nAUC : {auc_s:.2f} par blocs spatiaux, {auc_a:.2f} en découpage aléatoire".replace(".", ","), loc="left", fontsize=10)
 ax.legend(handles=[mpatches.Patch(color="#2166ac", label="relief"), mpatches.Patch(color="#5aae61", label="composantes du DHI"), mpatches.Patch(color=GRIS, label="routes")], loc="lower right", fontsize=8)
 fig.tight_layout(rect=(0, 0.04, 1, 1))
 enregistrer(fig, "fig08_foret_importance.png", "Validation croisée par blocs de 50 km, 5 plis. Présences : une par maille de 1 km ; 10 000 points de fond.")
