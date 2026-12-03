@@ -45,6 +45,8 @@ Les données brutes ne sont pas dans le dépôt. Trois téléchargements, à pla
 
 Sentinel-2 et le MNT (Copernicus DEM GLO-30, qui remplace le GMRT du rapport) sont lus directement dans Google Earth Engine.
 
+![Situation](figures/fig01_situation.png)
+
 ## Lancer la chaîne
 
 ```
@@ -89,6 +91,8 @@ Le DHI moyen de la région vaut 0,455 en 2017 et 0,489 en 2024, sans tendance su
 
 ![Variation 2017-2024](figures/fig03b_dhi_variation.png)
 
+La carte du DHI moyen sur la période est dans [fig03a_dhi_moyen.png](figures/fig03a_dhi_moyen.png).
+
 ### Les trois hypothèses de Radeloff et al. (2019)
 
 L'AUC compare les valeurs aux présences et sur le territoire : 0,5 veut dire aucune différence, au-dessus de 0,5 les présences ont des valeurs plus fortes, en dessous des valeurs plus faibles.
@@ -105,11 +109,15 @@ Les deux sources de données, indépendantes, donnent le même classement, et la
 
 ![Tests d'utilisation et de disponibilité](figures/fig05a_selection_auc.png)
 
+![Distributions](figures/fig05b_distributions.png)
+
 ### Répartition spatiale
 
 Les observations sont fortement regroupées : I de Moran = 0,54 (p = 0,001) sur le logarithme du nombre d'observations par cellule de 20 km, et 165 cellules sur 262 sans aucune observation. À l'échelle des huit provinces, le Moran n'est pas significatif (0,085, p = 0,19), ce qui tient surtout au petit nombre d'unités. Le Gi* repère 122 mailles de 5 km en point chaud, qui contiennent 62 % des observations. Elles forment cinq noyaux : Sierra Nevada (1), nord de Jaén (2), Málaga (3), limite entre Cádiz et Málaga (4), côte entre Málaga et Granada (5).
 
 ![Points chauds](figures/fig06b_points_chauds.png)
+
+Le nombre d'observations par cellule de 20 km est cartographié dans [fig06a_grille_20km.png](figures/fig06a_grille_20km.png).
 
 ### Routes
 
@@ -124,6 +132,8 @@ La forêt aléatoire atteint une AUC de 0,82 (écart-type 0,03) en validation pa
 ![Importance des variables](figures/fig08_foret_importance.png)
 
 ![Habitat favorable non occupé](figures/fig09b_habitat_favorable.png)
+
+La probabilité de présence avant seuillage est dans [fig09a_probabilite_presence.png](figures/fig09a_probabilite_presence.png).
 
 ### Corridors
 
