@@ -2,7 +2,7 @@
 
 La répartition du bouquetin ibérique (*Capra pyrenaica*) en Andalousie suit-elle la productivité de la végétation, mesurée par satellite ? Ce dépôt croise 8 ans d'observations GBIF avec les Dynamic Habitat Indices calculés sur Sentinel-2, puis ajoute autocorrélation spatiale, points chauds, effet des routes, modèle de présence et corridors entre noyaux de population.
 
-![Composantes du DHI](figures/fig04_composantes_rvb.png)
+![Composantes du DHI](figures/fig04_composantes.png)
 
 ## Question et hypothèses
 
