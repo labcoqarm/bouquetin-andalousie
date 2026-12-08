@@ -45,6 +45,8 @@ Les données brutes ne sont pas dans le dépôt. Trois téléchargements, à pla
 
 Sentinel-2 et le MNT (Copernicus DEM GLO-30, qui remplace le GMRT du rapport) sont lus directement dans Google Earth Engine.
 
+Licences : observations GBIF sous CC0, CC BY ou CC BY-NC selon les jeux d'origine (détail sur la page du DOI) ; GADM libre pour un usage non commercial, sans redistribution, d'où son absence du dépôt ; OpenStreetMap sous ODbL, © contributeurs OpenStreetMap ; Sentinel-2 et Copernicus DEM sous les licences Copernicus, libres d'usage avec mention de la source ; pays voisins des cartes tirés de Natural Earth, dans le domaine public.
+
 ![Situation](figures/fig01_situation.png)
 
 ## Lancer la chaîne
@@ -113,7 +115,7 @@ Les deux sources de données, indépendantes, donnent le même classement, et la
 
 ### Répartition spatiale
 
-Les observations sont fortement regroupées : I de Moran = 0,54 (p = 0,001) sur le logarithme du nombre d'observations par cellule de 20 km, et 165 cellules sur 262 sans aucune observation. À l'échelle des huit provinces, le Moran n'est pas significatif (0,085, p = 0,19), ce qui tient surtout au petit nombre d'unités. Le Gi* repère 122 mailles de 5 km en point chaud, qui contiennent 62 % des observations. Elles forment cinq noyaux : Sierra Nevada (1), nord de Jaén (2), Málaga (3), limite entre Cádiz et Málaga (4), côte entre Málaga et Granada (5).
+Les observations sont fortement regroupées : I de Moran = 0,54 (p = 0,001) sur le logarithme du nombre d'observations par cellule de 20 km, et 165 cellules sur 262 sans aucune observation. À l'échelle des huit provinces, le Moran n'est pas significatif (0,085, p = 0,18), ce qui tient surtout au petit nombre d'unités. Le Gi* repère 122 mailles de 5 km en point chaud, qui contiennent 62 % des observations. Elles forment cinq noyaux : Sierra Nevada (1), nord de Jaén (2), Málaga (3), limite entre Cádiz et Málaga (4), côte entre Málaga et Granada (5).
 
 ![Points chauds](figures/fig06b_points_chauds.png)
 

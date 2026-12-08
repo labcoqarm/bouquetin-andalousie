@@ -334,7 +334,7 @@ resistance = np.where(dedans & np.isnan(resistance), 50, resistance)
 resistance = np.where(dedans, resistance, 10_000)
 ecrire_tif(os.path.join(RASTERS, "resistance.tif"), np.where(dedans, resistance, np.nan), profil)
 
-# Noyaux : groupes de mailles en point chaud, les six plus peuplés
+# Noyaux : groupes de mailles en point chaud d'au moins 50 observations, six au plus
 chauds = g5[g5["point_chaud"]]
 if chauds.empty:
     raise ValueError("Aucune maille en point chaud : impossible de définir des noyaux de population")

@@ -63,7 +63,7 @@ def exporter(image, nom):
     """Télécharge une bande à 250 m en UTM 30N, puis la recale sur la grille de référence."""
     brut = os.path.join(GEE, f"{nom}.tif")
     if not os.path.exists(brut):
-        print(f"  export {nom}...")
+        print(f"  export {nom}")
         geemap.ee_export_image(image.clip(aoi).toFloat(), filename=brut, scale=PIXEL, crs=CRS, region=emprise, unmask_value=-9999)
     if not os.path.exists(brut):
         raise RuntimeError(f"Export Earth Engine échoué pour {nom}")

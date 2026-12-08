@@ -49,7 +49,7 @@ TEXTE = "#333333"
 TERRE = "#ecebe7"
 MER_TEXTE = "#7a93a8"
 NATURAL_EARTH = "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip"
-SOURCE = "Sources : Copernicus Sentinel-2 (Earth Engine), Copernicus DEM, GBIF, GADM 4.1, OpenStreetMap. ETRS89 / UTM 30N."
+SOURCE = "Sources : Copernicus Sentinel-2 (Earth Engine), Copernicus DEM, GBIF, GADM 4.1, OpenStreetMap, Natural Earth. ETRS89 / UTM 30N."
 
 # ---------------------------------------------------------------------------
 # Données
@@ -200,7 +200,20 @@ def legende(ax, elements, titre=None, loc="lower right", ncol=1):
     return leg
 
 
+class Virgule(mticker.ScalarFormatter):
+    """Graduations avec la virgule décimale, comme dans les titres."""
+
+    def __call__(self, x, pos=None):
+        return super().__call__(x, pos).replace(".", ",")
+
+
 def enregistrer(fig, nom, source=SOURCE):
+    # graduations des axes et des barres de couleur (axes encartés compris) passées à la virgule
+    for ax in fig.axes:
+        for a in [ax] + ax.child_axes:
+            for axe in (a.xaxis, a.yaxis):
+                if type(axe.get_major_formatter()) is mticker.ScalarFormatter:
+                    axe.set_major_formatter(Virgule())
     fig.text(0.01, 0.012, source, fontsize=7.5, color="#666666")
     fig.savefig(os.path.join(FIGURES, nom), facecolor="white")
     plt.close(fig)
@@ -250,7 +263,7 @@ encart.set_title("Espagne", fontsize=8, color="#555555", pad=2, loc="left")
 for cote in encart.spines.values():
     cote.set_visible(False)
 encart.set_facecolor("white")
-enregistrer(fig, "fig01_situation.png", "Sources : GBIF (téléchargement 10/12/2025), Copernicus DEM GLO-30, GADM 4.1. ETRS89 / UTM 30N.")
+enregistrer(fig, "fig01_situation.png", "Sources : GBIF (téléchargement 10/12/2025), Copernicus DEM GLO-30, GADM 4.1, Natural Earth. ETRS89 / UTM 30N.")
 
 # ---------------------------------------------------------------------------
 # 2. Évolution annuelle
@@ -299,7 +312,7 @@ fond_relief(ax, alpha=0.15)
 hausse, baisse = synthese["part_hausse_delta_sup_0.02"], synthese["part_baisse_delta_inf_-0.02"]
 habiller(ax, "Le DHI a peu varié entre 2017 et 2024", f"{hausse:.0%} du territoire en hausse de plus de 0,02, {baisse:.0%} en baisse de plus de 0,02 (deux années isolées, pas une tendance)".replace("%", " %"))
 borne = np.floor(lim * 100) / 100
-barre_couleur(fig, ax, im, "DHI 2024 - DHI 2017 (sans unité)", ticks=[-borne, -borne / 2, 0, borne / 2, borne], format_="{x:+.2f}")
+barre_couleur(fig, ax, im, "DHI 2024 - DHI 2017 (sans unité)", ticks=[-borne, -borne / 2, 0, borne / 2, borne], format_=mticker.FuncFormatter(lambda x, _: f"{x:+.2f}".replace(".", ",")))
 enregistrer(fig, "fig03b_dhi_variation.png")
 
 # ---------------------------------------------------------------------------
@@ -353,7 +366,7 @@ ax.set_yticklabels([f"{LIBELLES[v]} ({hyp[v]})" if v in hyp else LIBELLES[v] for
 ax.set_xlim(0.2, 0.9)
 ax.set_xlabel("AUC : probabilité qu'une maille occupée ait une valeur plus forte qu'une maille quelconque")
 ax.text(0.52, len(ordre) - 0.45, "à droite, valeurs plus fortes là où vit l'espèce", fontsize=8, color="#3a7d44")
-ax.text(0.48, len(ordre) - 0.45, "← valeurs plus faibles", fontsize=8, color="#a0522d", ha="right")
+ax.text(0.48, len(ordre) - 0.45, "valeurs plus faibles à gauche", fontsize=8, color="#a0522d", ha="right")
 ax.set_ylim(-0.6, len(ordre) - 0.2)
 ax.legend(loc="lower left", fontsize=8)
 ax.set_title("La pente et l'altitude distinguent le mieux les zones occupées", loc="left")
@@ -403,7 +416,7 @@ classes = np.digitize(g20["nb_obs"], bornes[1:-1])
 g20.assign(classe=classes).plot(ax=ax, column="classe", cmap=ListedColormap(couleurs), norm=BoundaryNorm(np.arange(-0.5, 5.5), 5), edgecolor="white", linewidth=0.4, alpha=0.9, zorder=2)
 habiller(ax, "Les cellules riches en observations sont voisines les unes des autres", f"I de Moran (log du nombre d'observations) = {synthese['moran_grille_observations_I']:.2f}, p = {synthese['moran_grille_observations_p']:.3f}".replace(".", ","), limites=True)
 legende(ax, [mpatches.Patch(facecolor=c, edgecolor="#bbbbbb", label=l) for c, l in zip(couleurs, ["aucune", "1 à 5", "6 à 20", "21 à 100", "plus de 100"])], titre="observations")
-enregistrer(fig, "fig06a_grille_20km.png", "Sources : GBIF (observations localisées à 1 km près), GADM 4.1. ETRS89 / UTM 30N.")
+enregistrer(fig, "fig06a_grille_20km.png", "Sources : GBIF (observations localisées à 1 km près), GADM 4.1, Natural Earth. ETRS89 / UTM 30N.")
 
 fig, ax = nouvelle_carte()
 fond_relief(ax, alpha=0.8)
@@ -415,7 +428,7 @@ for i, n in noyaux.iterrows():
 part = synthese["part_obs_en_point_chaud"]
 habiller(ax, f"{len(noyaux)} noyaux de population se dégagent des points chauds d'observations", f"Getis-Ord Gi*, mailles de 5 km, voisinage de 10 km, 999 permutations ; {part:.0%} des observations tombent dans un point chaud".replace("%", " %"))
 legende(ax, [mpatches.Patch(facecolor=ROUGE, alpha=0.75, label="point chaud (z > 1,96, p < 0,05)"), mpatches.Patch(facecolor="none", edgecolor="black", label="noyau de population (numéroté)")])
-enregistrer(fig, "fig06b_points_chauds.png", "Sources : GBIF (observations localisées à 1 km près), Copernicus DEM (relief). Grille européenne EPSG:3035.")
+enregistrer(fig, "fig06b_points_chauds.png", "Sources : GBIF (observations localisées à 1 km près), Copernicus DEM (relief), Natural Earth. Grille européenne EPSG:3035.")
 
 # ---------------------------------------------------------------------------
 # 7. Distance aux routes
@@ -485,7 +498,7 @@ obs.plot(ax=ax, color=ROUGE, markersize=1.5, zorder=4)
 surface = synthese["surface_favorable_non_occupee_km2"]
 surface_txt = f"{surface:,.0f}".replace(",", " ")
 seuil_txt = f"{seuil:.2f}".replace(".", ",")
-habiller(ax, f"{surface_txt} km² d'habitat favorable sans observation à moins de 10 km", f"Favorable : probabilité ≥ {seuil_txt} (seuil P10, dépassé par 90 % des présences prédites hors de leur bloc) ")
+habiller(ax, f"{surface_txt} km² d'habitat favorable sans observation à moins de 10 km", f"Favorable : probabilité ≥ {seuil_txt} (seuil P10, dépassé par 90 % des présences prédites hors de leur bloc)")
 legende(ax, [
     mpatches.Patch(facecolor=couleurs[0], edgecolor="#bbbbbb", label="défavorable"),
     mpatches.Patch(facecolor=couleurs[1], label="favorable, observations à moins de 10 km"),
