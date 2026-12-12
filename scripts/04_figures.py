@@ -401,7 +401,7 @@ for ax, v in zip(axes.ravel(), ["altitude", "pente", "V_moyen", "P_moyen", "M_mo
     if v == "V_moyen":
         ax.set_ylim(0, 1)
 fig.legend(handles=[mpatches.Patch(facecolor="#bdbdbd", label="territoire disponible"), mpatches.Patch(facecolor=ROUGE, label="mailles avec observation"), mpatches.Patch(facecolor=ORANGE, label="mailles avec prélèvement de chasse")], loc="upper left", bbox_to_anchor=(0.008, 0.935), ncol=3, fontsize=9)
-fig.suptitle("Là où vit le bouquetin : plus haut, plus pentu, végétation moins saisonnière", x=0.01, ha="left", fontweight="bold", fontsize=13)
+fig.suptitle("Le bouquetin vit plus haut et sur des pentes plus fortes que la moyenne du territoire", x=0.01, ha="left", fontweight="bold", fontsize=13)
 fig.tight_layout(rect=(0, 0.03, 1, 0.92))
 enregistrer(fig, "fig05b_distributions.png", "Forme : densité des valeurs (1 % le plus bas et 1 % le plus haut coupés) ; point : médiane ; trait : quartiles. Sources : Sentinel-2, Copernicus DEM, OpenStreetMap, GBIF.")
 
@@ -467,7 +467,7 @@ ax.axvline(0, color="#555555", linewidth=0.8)
 ax.set_xlabel("perte d'AUC quand la variable est mélangée (moyenne des 5 plis)")
 ax.grid(axis="x", color="#eeeeee", linewidth=0.6)
 auc_s, auc_a = synthese["rf_auc_spatial_moyenne"], synthese["rf_auc_aleatoire_moyenne"]
-ax.set_title(f"Forêt aléatoire : le relief explique la présence, pas la végétation\nAUC : {auc_s:.2f} par blocs spatiaux, {auc_a:.2f} en découpage aléatoire".replace(".", ","), loc="left", fontsize=10)
+ax.set_title(f"Forêt aléatoire : la pente et l'altitude pèsent le plus dans le modèle\nAUC : {auc_s:.2f} par blocs spatiaux, {auc_a:.2f} en découpage aléatoire".replace(".", ","), loc="left", fontsize=10)
 ax.legend(handles=[mpatches.Patch(color="#2166ac", label="relief"), mpatches.Patch(color="#5aae61", label="composantes du DHI"), mpatches.Patch(color=GRIS, label="routes")], loc="lower right", fontsize=8)
 fig.tight_layout(rect=(0, 0.04, 1, 1))
 enregistrer(fig, "fig08_foret_importance.png", "Validation croisée par blocs de 50 km, 5 plis. Présences : une par maille de 1 km ; 10 000 points de fond.")

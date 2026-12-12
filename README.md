@@ -1,6 +1,6 @@
 # Bouquetin ibérique et qualité de l'habitat en Andalousie (2017-2024)
 
-La répartition du bouquetin ibérique (*Capra pyrenaica*) en Andalousie suit-elle la productivité de la végétation, mesurée par satellite ? Ce dépôt croise 8 ans d'observations GBIF avec les Dynamic Habitat Indices calculés sur Sentinel-2, puis ajoute autocorrélation spatiale, points chauds, effet des routes, modèle de présence et corridors entre noyaux de population.
+Ce dépôt teste si la répartition du bouquetin ibérique (*Capra pyrenaica*) en Andalousie suit la productivité de la végétation mesurée par satellite. Il croise 8 ans d'observations GBIF avec les Dynamic Habitat Indices calculés sur Sentinel-2, puis ajoute autocorrélation spatiale, points chauds, effet des routes, modèle de présence et corridors entre noyaux de population.
 
 ![Composantes du DHI](figures/fig04_composantes.png)
 
@@ -18,20 +18,17 @@ Chaque hypothèse est testée avec sa propre composante, à deux échelles : les
 
 ## Ce qui a changé par rapport au rapport de janvier 2026
 
-Ce travail a d'abord été rendu sous forme de dossier pour l'UE Analyse spatiale avancée du Master Géomatique (M2, 2025-2026). En le reprenant, plusieurs choix de méthode se sont révélés faux ou incomplets :
+Ce travail a d'abord été un dossier pour l'UE Analyse spatiale avancée du Master Géomatique (M2, 2025-2026). En le reprenant, j'ai trouvé plusieurs choix de méthode faux ou incomplets.
 
-- Des « observations » qui sont surtout des tableaux de chasse. Sur les quelque 20 800 points du rapport, environ 18 000 viennent d'un seul jeu de données GBIF, les déclarations de prélèvements de chasse (IREC-CSIC, `BigGameBags`). Chaque ligne y est placée au centre d'une maille de 5 km de la grille européenne EPSG:3035, avec une incertitude de 3 535 m (la demi-diagonale de la maille), et datée à l'année seulement, de 2017 à 2021. Ces points ne disent rien à 250 m : leur distance à une route ou leur pixel de DHI est celle d'un centre de maille. Ils sont maintenant traités à part, à l'échelle de leur maille de 5 km, et les analyses fines n'utilisent que les observations dont la position est connue à 1 km près.
-- Normalisation année par année. Chaque DHI annuel était ramené entre 0 et 1 avec le minimum et le maximum de l'année même. Les valeurs ne se comparaient donc plus d'une année à l'autre, et la « baisse de 18,9 % » comme les « 99,6 % du territoire en dégradation » pouvaient venir de la normalisation elle-même. Les composantes sont maintenant gardées brutes, et la normalisation du DHI synthétique utilise les mêmes bornes (2e et 98e centiles) pour les 8 années.
-- H3 non testée. La composante V était fondue dans l'indice synthétique. Les trois composantes sont désormais exportées et testées séparément, comme le fait l'article.
-- Points chauds sur une constante. La statistique Gi* était calculée sur une valeur de 1 pour chaque observation, ce qui ne mesure rien. Elle porte maintenant sur le nombre d'observations par maille de 5 km.
-- I de Moran attribué aux observations. Le 0,583 du rapport portait sur le DHI des cellules, pas sur le nombre d'observations. Les deux sont maintenant calculés et nommés.
-- Distances en degrés. La grille « 20 km » faisait 20 x 16 km et les distances aux routes étaient converties avec 1° = 111 km dans les deux directions. Tout est maintenant en ETRS89 / UTM 30N, en mètres.
-- Évitement des routes sans point de comparaison. « 70,5 % des observations à plus de 5 km » ne dit rien sans la part du territoire elle-même à plus de 5 km. Les observations sont comparées au territoire disponible.
-- Forêt aléatoire trop optimiste. 20 837 présences, souvent quasi superposées, contre 2 000 pseudo-absences, et un découpage aléatoire en apprentissage et test : la précision de 94 % mesurait surtout le déséquilibre et la proximité entre points. Le modèle utilise maintenant une présence par maille de 1 km, 10 000 points de fond, une validation croisée par blocs de 50 km, l'AUC et l'importance par permutation.
-- Deux modèles différents. La carte venait d'une forêt et les chiffres d'une autre (paramètres et pseudo-absences différents). Il n'y en a plus qu'une.
-- Résistance décrite et résistance calculée. Le rapport décrivait une résistance combinant DHI, pente et routes, le code n'utilisait que 1 - DHI. La résistance combine maintenant habitat et routes. La pente n'est pas pénalisée : le bouquetin recherche justement les terrains raides pour échapper aux prédateurs.
-- Corridors entre centroïdes de provinces. Les extrémités des chemins sont maintenant les noyaux de population (groupes de mailles en point chaud), pas des centroïdes administratifs.
-- Observations GBIF. Ajout de filtres pour les observations précises : présences seulement, incertitude de position de 1 km au plus, doublons (même point, même date) retirés. Il en reste 2 122, réparties dans 703 mailles de 1 km. Les tableaux de chasse couvrent 1 131 mailles de 5 km.
+Le plus lourd concerne les données. Sur les quelque 20 800 « observations » du rapport, environ 18 000 viennent d'un seul jeu GBIF, les déclarations de prélèvements de chasse (IREC-CSIC, `BigGameBags`). Chaque ligne y est placée au centre d'une maille de 5 km de la grille européenne EPSG:3035, avec une incertitude de 3 535 m (la demi-diagonale de la maille), et datée à l'année seulement, de 2017 à 2021 ; sa distance à une route ou son pixel de DHI est donc celle d'un centre de maille, et ne dit rien à 250 m. Ces points sont maintenant traités à part, à l'échelle de leur maille, et les analyses fines n'utilisent que des présences localisées à 1 km près, sans doublon (même point, même date). Il en reste 2 122, réparties dans 703 mailles de 1 km ; les tableaux de chasse couvrent 1 131 mailles de 5 km.
+
+La normalisation faussait la comparaison entre années. Chaque DHI annuel était ramené entre 0 et 1 avec le minimum et le maximum de l'année même, si bien que la « baisse de 18,9 % » comme les « 99,6 % du territoire en dégradation » pouvaient venir de la normalisation elle-même. Les composantes restent maintenant brutes, et le DHI synthétique est normalisé avec les mêmes bornes (2e et 98e centiles) pour les 8 années. La composante V, fondue dans cet indice, n'était pas testée : les trois composantes sont désormais exportées et testées séparément, comme dans l'article.
+
+Plusieurs statistiques mesuraient autre chose que ce qu'annonçait le rapport. Le Gi* portait sur une valeur de 1 pour chaque observation, donc sur rien ; il porte maintenant sur le nombre d'observations par maille de 5 km. Le I de Moran de 0,583 concernait le DHI des cellules et non le nombre d'observations, et les deux sont maintenant calculés et nommés. La grille « 20 km » faisait en réalité 20 x 16 km, parce que les distances étaient converties avec 1° = 111 km dans les deux directions ; tout est maintenant en ETRS89 / UTM 30N, en mètres. Quant aux « 70,5 % des observations à plus de 5 km d'une route », le chiffre ne voulait rien dire sans la part du territoire elle-même à plus de 5 km, et les observations sont maintenant comparées au territoire disponible.
+
+La forêt aléatoire était trop optimiste. Elle opposait 20 837 présences, souvent quasi superposées, à 2 000 pseudo-absences, avec un découpage aléatoire en apprentissage et test, de sorte que la précision de 94 % mesurait surtout le déséquilibre et la proximité entre points. La carte venait en plus d'une forêt et les chiffres d'une autre. Il n'y a plus qu'un modèle, avec une présence par maille de 1 km, 10 000 points de fond, une validation croisée par blocs de 50 km, l'AUC et l'importance par permutation.
+
+Pour les corridors, le rapport décrivait une résistance combinant DHI, pente et routes alors que le code n'utilisait que 1 - DHI. Elle combine maintenant habitat et routes, sans pénaliser la pente, que le bouquetin recherche pour échapper aux prédateurs, et les chemins relient les noyaux de population (groupes de mailles en point chaud) au lieu des centroïdes des provinces.
 
 ## Données
 
@@ -123,7 +120,7 @@ Le nombre d'observations par cellule de 20 km est cartographié dans [fig06a_gri
 
 ### Routes
 
-La distance médiane à une route principale est de 8,3 km pour les mailles occupées contre 6,0 km pour le territoire. À moins de 5 km d'une route, on trouve 30 % des mailles occupées et 44 % du territoire ; à moins de 500 m, 7 % et 6 %, sans écart. L'effet est réel mais modeste (AUC = 0,57) et se confond en partie avec le relief, puisque les sierras ont peu de grands axes.
+La distance médiane à une route principale est de 8,3 km pour les mailles occupées contre 6,0 km pour le territoire. À moins de 5 km d'une route, on trouve 30 % des mailles occupées et 44 % du territoire ; à moins de 500 m, 7 % et 6 %, sans écart. L'effet existe mais reste modeste (AUC = 0,57) et se confond en partie avec le relief, puisque les sierras ont peu de grands axes.
 
 ![Distance aux routes](figures/fig07_routes.png)
 
@@ -145,12 +142,11 @@ Les dix chemins de moindre coût entre les cinq noyaux mesurent de 73 à 264 km.
 
 ## Limites
 
-- Les observations précises sont opportunistes : sentiers, refuges et zones touristiques sont surreprésentés. Garder une présence par maille de 1 km atténue l'effet des sites très fréquentés, sans le supprimer.
-- Les tableaux de chasse montrent où l'espèce est chassée, pas où elle vit : les espaces protégés sans chasse en sont absents, et la pression de chasse suit la gestion des réserves autant que l'habitat.
-- Le DHI a été conçu pour expliquer la richesse spécifique à large échelle, pas la présence d'une espèce donnée.
-- Le NDVI de l'hiver est abaissé par la neige en Sierra Nevada, ce qui pèse sur la composante M en haute montagne.
-- Les p-values des tests de Mann-Whitney et de Spearman supposent des points indépendants ; avec des données spatialement autocorrélées, il faut lire l'AUC et le rho comme des tailles d'effet plutôt que comme des tests.
-- La résistance des corridors repose sur des poids choisis à dire d'expert, pas calibrés sur des déplacements réels.
+Les observations précises sont opportunistes : sentiers, refuges et zones touristiques sont surreprésentés, et garder une présence par maille de 1 km atténue l'effet des sites très fréquentés sans le supprimer. Les tableaux de chasse, eux, montrent où l'espèce est chassée plutôt qu'où elle vit. Les espaces protégés sans chasse en sont absents, et la pression de chasse suit la gestion des réserves autant que l'habitat.
+
+Le DHI a été conçu pour expliquer la richesse spécifique à large échelle, pas la présence d'une espèce. En Sierra Nevada, la neige abaisse le NDVI d'hiver, ce qui pèse sur la composante M en haute montagne.
+
+Les p-values des tests de Mann-Whitney et de Spearman supposent des points indépendants ; avec des données spatialement autocorrélées, l'AUC et le rho se lisent comme des tailles d'effet plutôt que comme des tests. Les poids de la résistance des corridors sont choisis à dire d'expert, sans calibration sur des déplacements réels.
 
 ## Références
 
