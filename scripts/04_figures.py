@@ -135,8 +135,8 @@ def fond_relief(ax, alpha=1.0):
 def habiller(ax, titre, sous_titre=None, limites=True, avec_echelle=False, mers=True):
     pays.plot(ax=ax, color=TERRE, edgecolor="white", linewidth=0.8, zorder=-2)
     if mers:
-        ax.text(cadre[0] + 0.06 * (cadre[1] - cadre[0]), cadre[2] + 0.38 * (cadre[3] - cadre[2]), "Océan\nAtlantique", fontsize=8.5, style="italic", color=MER_TEXTE, ha="left", va="center", zorder=-1)
-        ax.text(cadre[0] + 0.50 * (cadre[1] - cadre[0]), cadre[2] + 0.06 * (cadre[3] - cadre[2]), "Mer Méditerranée", fontsize=8.5, style="italic", color=MER_TEXTE, ha="center", va="center", zorder=-1)
+        ax.text(cadre[0] + 0.06 * (cadre[1] - cadre[0]), cadre[2] + 0.38 * (cadre[3] - cadre[2]), "Océan\nAtlantique", fontsize=8.5, style="italic", color=MER_TEXTE, ha="left", va="center", zorder=11)
+        ax.text(cadre[0] + 0.50 * (cadre[1] - cadre[0]), cadre[2] + 0.06 * (cadre[3] - cadre[2]), "Mer Méditerranée", fontsize=8.5, style="italic", color=MER_TEXTE, ha="center", va="center", zorder=11)
     if limites:
         limites_provinces.plot(ax=ax, color="white", linewidth=0.9, zorder=8)
         limites_provinces.plot(ax=ax, color="#555555", linewidth=0.35, zorder=9)
@@ -310,7 +310,7 @@ fond_sans_donnee(ax)
 im = ax.imshow(delta, cmap="BrBG", extent=etendue_raster, norm=TwoSlopeNorm(0, -lim, lim), interpolation="nearest", zorder=1)
 fond_relief(ax, alpha=0.15)
 hausse, baisse = synthese["part_hausse_delta_sup_0.02"], synthese["part_baisse_delta_inf_-0.02"]
-habiller(ax, "Le DHI a peu varié entre 2017 et 2024", f"{hausse:.0%} du territoire en hausse de plus de 0,02, {baisse:.0%} en baisse de plus de 0,02 (deux années isolées, pas une tendance)".replace("%", " %"))
+habiller(ax, "Le DHI a peu varié entre 2017 et 2024", f"{hausse:.0%} du territoire en hausse de plus de 0,02, {baisse:.0%} en baisse de plus de 0,02 ; écart entre ces deux années seulement, sans test de tendance".replace("%", " %"))
 borne = np.floor(lim * 100) / 100
 barre_couleur(fig, ax, im, "DHI 2024 - DHI 2017 (sans unité)", ticks=[-borne, -borne / 2, 0, borne / 2, borne], format_=mticker.FuncFormatter(lambda x, _: f"{x:+.2f}".replace(".", ",")))
 enregistrer(fig, "fig03b_dhi_variation.png")
